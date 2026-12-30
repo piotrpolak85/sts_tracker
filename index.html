@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8">
+  <title>STS-Web Tracker</title>
+  <link rel="stylesheet" href="style.css">
+  <!-- Biblioteka do obliczeń orbitalnych SGP4/SDP4 -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/satellite.js/5.0.0/satellite.min.js"></script>
+</head>
+<body>
+  <div id="app">
+    <header class="telemetry-bar">
+      <span id="sat-name">SAT: ISS (ZARYA)</span>
+      <span id="sat-lat">LAT: 00.00°</span>
+      <span id="sat-lon">LON: 000.00°</span>
+      <span id="sat-alt">ALT: 000 km</span>
+      <span id="sat-vel">VEL: 0.00 km/s</span>
+      <span id="utc-clock">UTC: --:--:--</span>
+      <span id="dane-status">DANE: ładowanie...</span>
+    </header>
+
+    <main class="viewport">
+      <!-- Główny ekran wizualizacji (Mapa 2D / Radar / Kula 3D) -->
+      <canvas id="orbit-canvas"></canvas>
+      <canvas id="globe-canvas" hidden></canvas>
+    </main>
+
+    <aside class="controls">
+      <div class="control-row">
+        <button id="btn-mode-map" class="aktywny">Mapa Świata</button>
+        <button id="btn-mode-radar">Radar Lokalny</button>
+        <button id="btn-mode-globe">Kula Ziemska 3D</button>
+        <select id="sat-select" aria-label="Aktywny satelita">
+          <option value="iss">ISS (Zarya)</option>
+          <option value="hubble">Hubble Space Telescope</option>
+        </select>
+      </div>
+      <div class="control-row">
+        <!-- Domyślne współrzędne: Węgorzewo (54,27°N 21,75°E) -->
+        <label class="pole">OBS LAT <input id="obs-lat" type="number" step="0.01" min="-90" max="90" value="54.27" title="Szerokość geograficzna obserwatora"></label>
+        <label class="pole">OBS LON <input id="obs-lon" type="number" step="0.01" min="-180" max="180" value="21.75" title="Długość geograficzna obserwatora"></label>
+        <span id="tryb-status" class="tryb-status">OBS: Węgorzewo</span>
+      </div>
+      <div class="control-row time-row">
+        <span>CZAS SYMULACJI</span>
+        <select id="time-scale" aria-label="Mnożnik czasu">
+          <option value="1" selected>1x</option>
+          <option value="10">10x</option>
+          <option value="100">100x</option>
+        </select>
+        <button id="btn-time-pause" type="button">PAUZA</button>
+      </div>
+      <section id="pass-panel" class="pass-panel" aria-label="Przewidywane przeloty">
+        <strong>PRZELOTY 24 h (EL &gt; 10°)</strong>
+        <div id="pass-list">Oczekiwanie na dane...</div>
+      </section>
+    </aside>
+  </div>
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>

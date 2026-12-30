@@ -1,4 +1,5 @@
-let THREE = null;
+import * as THREE from 'three';
+
 let stan = null;
 let obiektSladu = null;
 let obiektFootprintu = null;
@@ -118,10 +119,6 @@ function ustawObrotMyza(canvas, globeGroup) {
 
 async function inicjalizuj(canvas) {
   if (stan?.canvas === canvas) return true;
-  if (!THREE) {
-    THREE = await import('https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js');
-  }
-
   const renderer = new THREE.WebGLRenderer({ canvas, antialias: true });
   renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
   renderer.setClearColor(0x050a0e, 1);

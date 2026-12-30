@@ -1,4 +1,5 @@
 // Czysta matematyka orbitalna (SGP4/SDP4). Moduł nie odwołuje się do DOM ani kontekstu Canvasa.
+import * as satellite from 'satellite.js';
 
 export const PROMIEN_ZIEMI_KM = 6378.137;
 const STOPNIE_NA_RADIAN = Math.PI / 180;

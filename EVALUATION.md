@@ -111,3 +111,11 @@ Zrealizowane:
 3. Osobny zestaw testów WebGL dla widoku Three.js.
 4. Opcjonalne auto-odświeżanie TLE i zmiana epoki bez przełączania całego interfejsu.
 5. Publikacja projektu przez GitHub Pages.
+
+## 7. Standalone Vite
+
+- Dodano `package.json`, `vite.config.js` i skrypty `dev`, `build`, `preview`.
+- `satellite.js` i `three.js` są importowane z pakietów npm, bez zależności CDN.
+- Zbudowano produkcyjny artefakt w `dist/`.
+- Dane `land-110m.geojson` i `iss-tle.txt` są kopiowane przez Vite z `public/`.
+- Produkcyjny podgląd działa z live TLE CelesTrak i renderuje widok Three.js.

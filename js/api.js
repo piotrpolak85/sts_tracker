@@ -1,5 +1,4 @@
 // Pobieranie i parsowanie świeżych danych orbitalnych TLE (CelesTrak) oraz pliku GeoJSON.
-
 const URL_CELESTRAK = 'https://celestrak.org/NORAD/elements/gp.php?GROUP=stations&FORMAT=tle';
 const URL_CELESTRAK_PLAIN = 'https://celestrak.org/NORAD/elements/stations.txt';
 const URL_TLE_LOKALNE = 'data/iss-tle.txt';

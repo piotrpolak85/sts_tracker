@@ -26,9 +26,9 @@ Projekt utrzymuje płaską, przewidywalną hierarchię plików:
 ## 3. Stos Technologiczny i Zależności
 * **Język:** Vanilla JavaScript (ES Modules: `import` / `export`).
 * **Renderowanie:** HTML5 Canvas 2D oraz WebGL przez Three.js dla trybu globu.
-* **Biblioteki zewnętrzne (ładowane przez CDN w `index.html`):**
-  * `satellite.js` — jedyna biblioteka do propagacji orbitalnej SGP4/SDP4. Dostępna globalnie jako obiekt `satellite`. *(Uwaga: w boilerplate `index.html` adres CDN wymaga uzupełnienia właściwym linkiem do `satellite.min.js`, np. z cdnjs/jsdelivr).*
-  * `three.js` — biblioteka renderowania sceny 3D, ładowana modułowo z CDN dla widoku kuli Ziemskiej.
+* **Biblioteki aplikacyjne:**
+  * `satellite.js` — propagacja orbitalna SGP4/SDP4, instalowana przez npm i importowana przez `propagator.js`.
+  * `three.js` — renderowanie sceny 3D, instalowane przez npm i importowane przez `globeView.js`.
 
 ## 4. Złote Zasady Kodowania (KRYTYCZNE)
 
@@ -74,3 +74,11 @@ Podczas implementacji nowych zadań trzymaj się poniższej kolejności i zało�
 * Proponuj zmiany małymi krokami — skupiaj się na jednym pliku lub jednej funkcji naraz.
 * Zawsze podawaj pełny, gotowy do wklejenia kod zmodyfikowanego fragmentu lub funkcji, bez skrótów typu `// reszta kodu bez zmian`.
 * Komentarze w kodzie oraz teksty w interfejsie użytkownika pisz w języku **polskim**.
+
+## 8. Build i uruchamianie Vite
+
+* `npm install` — instaluje zależności z manifestu `package.json`.
+* `npm run dev` — uruchamia lokalny serwer deweloperski Vite.
+* `npm run build` — tworzy statyczny build w katalogu `dist/`.
+* `npm run preview` — podgląda zbudowaną aplikację.
+* Nie dodawaj wersjonowanych zależności CDN bez konieczności; używane biblioteki powinny pochodzić z npm.

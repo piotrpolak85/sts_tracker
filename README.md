@@ -33,18 +33,27 @@ Renderuje scenę WebGL przy użyciu Three.js. Umożliwia obrót kuli przeciągni
 
 ## Uruchamianie
 
-ES Modules i pobieranie danych wymagają serwera HTTP:
+Projekt używa Vite:
 
 ```powershell
-npx serve .
+npm install
+npm run dev
 ```
 
-Następnie otwórz `http://localhost:3000` lub adres wskazany przez polecenie.
+Do utworzenia statycznego builda:
+
+```powershell
+npm run build
+npm run preview
+```
+
+Gotowe pliki aplikacji trafiają do katalogu `dist/` i mogą być wdrożone na GitHub Pages lub dowolnym serwerze statycznym.
 
 ## Zależności zewnętrzne
 
-- [satellite.js 5.0.0](https://cdnjs.cloudflare.com/ajax/libs/satellite.js/5.0.0/satellite.min.js) — propagacja orbitalna.
-- [Three.js 0.160.0](https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js) — renderowanie globu 3D.
+- `satellite.js` z npm — propagacja orbitalna.
+- `three.js` z npm — renderowanie globu 3D.
+- `vite` z npm — serwer deweloperski i bundler statycznej aplikacji.
 - [CelesTrak](https://celestrak.org/) — dane TLE.
 
 ## Struktura
@@ -52,10 +61,14 @@ Następnie otwórz `http://localhost:3000` lub adres wskazany przez polecenie.
 ```text
 index.html
 style.css
+package.json
+vite.config.js
 AGENTS.md
 EVALUATION.md
 TRACK.md
 LICENSE
+package.json
+vite.config.js
 data/
   land-110m.geojson
   iss-tle.txt

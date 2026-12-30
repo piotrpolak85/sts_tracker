@@ -96,3 +96,10 @@
 - Utworzono `README.md` z opisem funkcji, uruchomieniem, zależnościami, strukturą i architekturą.
 - Dodano `.gitignore` dla plików systemowych i dzienników.
 - Przygotowano projekt do inicjalizacji Git i publikacji na GitHubie.
+
+## Krok 18 — Standalone Vite
+- Dodano zależności `vite`, `satellite.js` i `three.js`.
+- Usunięto CDN bibliotek z `index.html` i dynamiczny import Three.js.
+- Dodano `vite.config.js`, skrypty npm i katalog publicznych danych builda.
+- Zbudowano aplikację do katalogu `dist/`.
+- Zweryfikowano produkcyjny podgląd Vite, dane live CelesTrak i widok kuli Three.js.
